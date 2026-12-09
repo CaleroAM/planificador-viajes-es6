@@ -1,49 +1,52 @@
-// viajes.js
+// viajes.js - lógica para gestionar los viajes
 
-// Array para guardar los destinos
-var destinos = [];
+// Precios base por destino
+const preciosDestino = {
+  Paris: 500,
+  Londres: 400,
+  'New York': 600,
+  Tokio: 900,
+  Cancún: 350
+};
 
-// Función para registrar un destino de viaje
-function registrarDestino(destino, fecha, transporte) {
-  var nuevoViaje = {
-    destino: destino,
-    fecha: fecha,
-    transporte: transporte,
-    costo: calcularCosto(destino, transporte)
+// Costo extra según el transporte
+const preciosTransporte = {
+  Avión: 200,
+  Tren: 100,
+  Autobús: 50
+};
+
+// const porque el arreglo no se reasigna, solo le agregamos elementos
+const destinos = [];
+
+export const calcularCosto = (destino, transporte, personas = 1) => {
+  const costoDestino = preciosDestino[destino] ?? 0;
+  const costoTransporte = preciosTransporte[transporte] ?? 0;
+  let total = (costoDestino + costoTransporte) * personas;
+
+  // Descuento para grupos
+  if (personas >= 5) {
+    total *= 0.85; // 15% de descuento
+  } else if (personas >= 3) {
+    total *= 0.9; // 10% de descuento
+  }
+
+  return Math.round(total);
+};
+
+export const registrarDestino = (destino, fecha, transporte, personas = 1) => {
+  const nuevoViaje = {
+    destino,
+    fecha,
+    transporte,
+    personas,
+    costo: calcularCosto(destino, transporte, personas)
   };
 
   destinos.push(nuevoViaje);
-}
+  return nuevoViaje;
+};
 
-// Función para calcular el costo del viaje
-function calcularCosto(destino, transporte) {
-  var costoBase = 0;
+export const obtenerDestinos = () => [...destinos];
 
-  if (destino === "Paris") {
-    costoBase = 500;
-  } else if (destino === "Londres") {
-    costoBase = 400;
-  } else if (destino === "New York") {
-    costoBase = 600;
-  }
-
-  if (transporte === "Avión") {
-    costoBase += 200;
-  } else if (transporte === "Tren") {
-    costoBase += 100;
-  }
-
-  return costoBase;
-}
-
-// Función para mostrar el itinerario de los viajes registrados
-function mostrarItinerario() {
-  for (var i = 0; i < destinos.length; i++) {
-    var viaje = destinos[i];
-    console.log("Destino: " + viaje.destino);
-    console.log("Fecha: " + viaje.fecha);
-    console.log("Transporte: " + viaje.transporte);
-    console.log("Costo: $" + viaje.costo);
-    console.log("---------------------------");
-  }
-}
+export const costoTotal = () => destinos.reduce((suma, viaje) => suma + viaje.costo, 0);

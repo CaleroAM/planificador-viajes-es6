@@ -1,0 +1,10 @@
+{
+  "name": "planificador-viajes-es6",
+  "version": "1.0.0",
+  "description": "Planificador de viajes actualizado a ECMAScript 6",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  }
+}
